@@ -1,0 +1,10 @@
+src/bea_economic_data/beaapi/ is the BEA API client from https://github.com/us-bea/beaapi, written by the
+U.S. Bureau of Economic Analysis and released under CC0 1.0 Universal (public domain dedication). As a work of
+the U.S. government it is also not subject to copyright in the United States (17 U.S.C. 105).
+
+Changes from the original:
+- Moved into the bea_economic_data package.
+- api_request.py and response_to_dict.py open URLs with bea_economic_data.net.urlopen, which tries IPv4 first,
+  sets connect and read timeouts, and sends a User-Agent.
+- The optional fuzzywuzzy dependency of search_metadata() is not installed; the server does not use that module.
+- py.typed is omitted.

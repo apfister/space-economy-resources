@@ -5,22 +5,22 @@
   },
   "metadata": {
     "description": "Reusable MCP servers and a skill for space-economy research.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "space-economy",
       "source": "./",
-      "description": "All three MCP servers plus the space-economy skill.",
-      "version": "0.1.0",
+      "description": "All six MCP servers plus the space-economy skill.",
+      "version": "0.2.0",
       "category": "research",
-      "keywords": ["space-economy", "sam.gov", "spaceports", "naics"]
+      "keywords": ["space-economy", "sam.gov", "usaspending", "bea", "sec-edgar", "spaceports", "naics"]
     },
     {
       "name": "samgov-space",
       "source": "./mcp-servers/samgov-space",
       "description": "Space-related SAM.gov contract notices: a bundled two-year extract (no key) plus the live API when SAM_API_KEY is set.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "research",
       "keywords": ["sam.gov", "procurement", "space"]
     },
@@ -39,6 +39,30 @@
       "version": "0.1.0",
       "category": "research",
       "keywords": ["naics", "industry-codes", "space-economy"]
+    },
+    {
+      "name": "usaspending",
+      "source": "./mcp-servers/usaspending",
+      "description": "Federal prime awards and their reported subawards from USAspending.gov. No API key.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["usaspending", "federal-awards", "contracts"]
+    },
+    {
+      "name": "bea-economic-data",
+      "source": "./mcp-servers/bea-economic-data",
+      "description": "BEA economic data: GDP, personal income, industry and regional accounts. Needs a free BEA_API_KEY.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["bea", "gdp", "economic-data"]
+    },
+    {
+      "name": "sec-edgar",
+      "source": "./mcp-servers/sec-edgar",
+      "description": "SEC EDGAR filings, XBRL financials and insider filings, from an open-source npm server. Needs Node.js 22+.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["sec", "edgar", "filings"]
     }
   ]
 }

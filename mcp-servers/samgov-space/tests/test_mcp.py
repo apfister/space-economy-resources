@@ -15,6 +15,7 @@ def test_tools_discoverable_and_missing_key_is_mcp_error():
             listing = await session.list_tools()
             assert {t.name for t in listing.tools} == {
                 "samgov_status", "search_space_opportunities", "search_opportunities", "get_opportunity",
+                "get_notice_description",
                 "bulk_dataset_info", "search_bulk_notices", "summarize_bulk_notices", "get_bulk_notice"}
             assert all(t.annotations.readOnlyHint for t in listing.tools)
             status = await session.call_tool("samgov_status", {})

@@ -20,6 +20,27 @@
       "command": "uv",
       "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"],
       "tools": ["*"]
+    },
+    "usaspending": {
+      "type": "local",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/usaspending", "--frozen", "--no-dev", "usaspending-mcp"],
+      "tools": ["*"]
+    },
+    "bea-economic-data": {
+      "type": "local",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/bea-economic-data", "--frozen", "--no-dev", "bea-economic-data-mcp"],
+      "env": {
+        "BEA_API_KEY": "${BEA_API_KEY}"
+      },
+      "tools": ["*"]
+    },
+    "sec-edgar": {
+      "type": "local",
+      "command": "npx",
+      "args": ["--yes", "--ignore-scripts", "us-gov-open-data-mcp@2026.10.8", "--modules", "sec"],
+      "tools": ["*"]
     }
   }
 }

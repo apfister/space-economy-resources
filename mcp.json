@@ -15,6 +15,21 @@
       "type": "stdio",
       "command": "uv",
       "args": ["run", "--directory", "${PLUGIN_ROOT}/mcp-servers/naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+    },
+    "usaspending": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${PLUGIN_ROOT}/mcp-servers/usaspending", "--frozen", "--no-dev", "usaspending-mcp"]
+    },
+    "bea-economic-data": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${PLUGIN_ROOT}/mcp-servers/bea-economic-data", "--frozen", "--no-dev", "bea-economic-data-mcp"]
+    },
+    "sec-edgar": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["--yes", "--ignore-scripts", "us-gov-open-data-mcp@2026.10.8", "--modules", "sec"]
     }
   }
 }

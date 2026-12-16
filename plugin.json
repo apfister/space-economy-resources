@@ -1,26 +1,26 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "space-economy",
-  "version": "0.1.0",
-  "description": "Space-economy research kit: MCP servers for space-related SAM.gov contract notices, U.S. spaceport locations and a space-economy NAICS code reference, plus a skill that ties them together.",
+  "version": "0.2.0",
+  "description": "Space-economy research kit: MCP servers for space-related SAM.gov contract notices, USAspending federal awards, BEA economic data, SEC EDGAR filings, U.S. spaceport locations and a space-economy NAICS code reference, plus a skill that ties them together.",
   "author": {
     "name": "apfister",
     "url": "https://github.com/apfister"
   },
   "homepage": "https://github.com/apfister/space-economy-resources",
   "repository": "https://github.com/apfister/space-economy-resources",
-  "keywords": ["space-economy", "sam.gov", "spaceports", "naics", "mcp", "skills"],
+  "keywords": ["space-economy", "sam.gov", "usaspending", "bea", "sec-edgar", "spaceports", "naics", "mcp", "skills"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Space Economy",
-        "shortDescription": "Space contract notices, spaceports and NAICS codes",
-        "longDescription": "Three read-only MCP servers and one skill. SAM.gov Space searches a bundled two-year extract of space-related federal contract notices (no key needed) and, with SAM_API_KEY set, the live SAM.gov API. US Spaceports queries the public USDOT BTS spaceport layer. NAICS Code Reference looks up a curated list of space-economy NAICS codes. Requires uv and Python 3.11+.",
+        "shortDescription": "Space contracts, awards, filings, economic data and spaceports",
+        "longDescription": "Six MCP servers that read public data, and one skill. SAM.gov Space searches a bundled two-year extract of space-related federal contract notices (no key needed) and, with SAM_API_KEY set, the live SAM.gov API. USAspending Awards searches federal prime awards and their subawards (no key). BEA Economic Data reads GDP, income, industry and regional accounts (needs a free BEA_API_KEY). SEC EDGAR searches filings and XBRL financials (no key; set SEC_CONTACT_EMAIL to your email). US Spaceports queries the public USDOT BTS spaceport layer. NAICS Code Reference looks up a curated list of space-economy NAICS codes. Requires uv and Python 3.11+; SEC EDGAR also needs Node.js 22+. This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA.",
         "developerName": "apfister",
         "category": "Productivity",
         "defaultPrompt": [
+          "Profile Rocket Lab from its SEC financials, federal awards and SAM.gov notices",
           "Which NAICS codes cover satellite manufacturing?",
-          "Summarize space-related SAM.gov award notices by agency",
           "List spaceports in Florida that support vertical launch"
         ]
       }

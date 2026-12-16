@@ -1,0 +1,18 @@
+{
+  "name": "usaspending",
+  "version": "0.1.0",
+  "description": "Search federal prime awards and reported subawards on USAspending.gov. No API key.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/usaspending",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["usaspending", "federal-awards", "contracts", "subawards", "mcp"],
+  "mcpServers": {
+    "usaspending": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "--frozen", "--no-dev", "usaspending-mcp"]
+    }
+  }
+}

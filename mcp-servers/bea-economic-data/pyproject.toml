@@ -1,0 +1,22 @@
+[project]
+name = "bea-economic-data-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for U.S. Bureau of Economic Analysis data through the public BEA API."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "fastmcp==4.2.10",
+    "numpy>=2,<3",
+    "pandas>=3,<4",
+]
+
+[project.scripts]
+bea-economic-data-mcp = "bea_economic_data.server:main"
+bea-economic-data-mcp-http = "bea_economic_data.server:main_http"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

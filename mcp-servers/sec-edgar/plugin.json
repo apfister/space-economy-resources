@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sec-edgar",
+  "version": "0.1.0",
+  "description": "Search SEC EDGAR filings, XBRL financials and insider filings with the open-source us-gov-open-data-mcp server (SEC module only). Needs Node.js 22+; set SEC_CONTACT_EMAIL to your email.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/sec-edgar",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["sec", "edgar", "filings", "xbrl", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SEC EDGAR",
+        "shortDescription": "Search SEC filings and company financials",
+        "longDescription": "Runs the open-source us-gov-open-data-mcp server (MIT) with only its SEC module: company lookup, full-text filing search, XBRL financials and concepts, and insider filings from SEC EDGAR. No API key. SEC asks automated tools to identify themselves, so set SEC_CONTACT_EMAIL to your email. Requires Node.js 22+ and internet access.",
+        "developerName": "apfister",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Look up Rocket Lab on SEC EDGAR and list its recent filings",
+          "Compare annual revenue for Rocket Lab and Intuitive Machines over the last three years",
+          "Search SEC filings from the past year that mention launch services"
+        ]
+      }
+    }
+  }
+}

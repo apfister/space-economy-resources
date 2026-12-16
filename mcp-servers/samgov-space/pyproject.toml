@@ -1,6 +1,6 @@
 [project]
 name = "samgov-space-mcp"
-version = "0.2.0"
+version = "0.3.0"
 description = "Read-only MCP server for space-related SAM.gov contract notices: a verified two-year bulk extract plus the live Opportunities API"
 requires-python = ">=3.11"
 dependencies = ["mcp>=1.26,<2", "httpx>=0.28,<0.29"]

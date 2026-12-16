@@ -1,0 +1,18 @@
+{
+  "name": "sec-edgar",
+  "version": "0.1.0",
+  "description": "Search SEC EDGAR filings, XBRL financials and insider filings with the open-source us-gov-open-data-mcp server (SEC module only). Needs Node.js 22+; set SEC_CONTACT_EMAIL to your email.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/sec-edgar",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["sec", "edgar", "filings", "xbrl", "mcp"],
+  "mcpServers": {
+    "sec-edgar": {
+      "command": "npx",
+      "args": ["--yes", "--ignore-scripts", "us-gov-open-data-mcp@2026.10.8", "--modules", "sec"]
+    }
+  }
+}

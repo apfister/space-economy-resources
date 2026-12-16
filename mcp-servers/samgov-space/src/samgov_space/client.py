@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit, urlunsplit
 import httpx
 
 API_URL = "https://api.sam.gov/opportunities/v2/search"
+DESCRIPTION_URL = "https://api.sam.gov/prod/opportunities/v1/noticedesc"
 SPACE_TERMS = ("satellite", "spacecraft", "launch vehicle", "space domain", "space situational",
                "space launch", "orbital", "space force")
 SCOPE_NOTE = ("Title searches are discovery aids, not a complete space procurement inventory. "
@@ -48,6 +49,17 @@ def _usable_key(value):
     # Some MCP hosts pass an unset variable through as the literal placeholder, e.g. "${SAM_API_KEY}".
     value = (value or "").strip()
     return "" if re.fullmatch(r"\$\{[^}]*\}|\$[A-Za-z_][A-Za-z0-9_]*", value) else value
+
+
+def _check_notice_id(notice_id):
+    if not isinstance(notice_id, str) or not re.fullmatch(r"[a-fA-F0-9]{32}|[a-fA-F0-9-]{36}", notice_id):
+        raise SamGovError("notice_id must be a SAM.gov notice identifier (32 hex characters or UUID).")
+
+
+def _plain_text(html):
+    parser = PlainText()
+    parser.feed(html)
+    return "".join(parser.parts).strip()
 
 
 class SamGovClient:
@@ -112,7 +124,8 @@ class SamGovClient:
         return start, end
 
     def search(self, *, title=None, posted_from=None, posted_to=None, naics_code=None,
-               procurement_type=None, notice_id=None, page_size=25, offset=0):
+               procurement_type=None, solicitation_number=None, state=None, notice_id=None,
+               page_size=25, offset=0):
         if not isinstance(page_size, int) or isinstance(page_size, bool) or not 1 <= page_size <= 100:
             raise SamGovError("page_size must be an integer from 1 to 100.")
         if not isinstance(offset, int) or isinstance(offset, bool) or offset < 0:
@@ -132,9 +145,17 @@ class SamGovClient:
             if procurement_type not in {"u", "p", "a", "r", "s", "o", "g", "k", "i"}:
                 raise SamGovError("Use a documented procurement_type code: u, p, a, r, s, o, g, k, i.")
             params["ptype"] = procurement_type
+        if solicitation_number is not None:
+            if (not isinstance(solicitation_number, str) or not solicitation_number.strip()
+                    or len(solicitation_number) > 100):
+                raise SamGovError("solicitation_number must contain 1 to 100 characters.")
+            params["solnum"] = solicitation_number.strip()
+        if state is not None:
+            if not isinstance(state, str) or not re.fullmatch(r"[A-Za-z]{2}", state.strip()):
+                raise SamGovError("state must be a two-letter place-of-performance state code.")
+            params["state"] = state.strip().upper()
         if notice_id is not None:
-            if not isinstance(notice_id, str) or not re.fullmatch(r"[a-fA-F0-9]{32}|[a-fA-F0-9-]{36}", notice_id):
-                raise SamGovError("notice_id must be a SAM.gov notice identifier (32 hex characters or UUID).")
+            _check_notice_id(notice_id)
             params["noticeid"] = notice_id
         payload = self._request(API_URL, params)
         rows, total = payload.get("opportunitiesData"), payload.get("totalRecords")
@@ -142,11 +163,12 @@ class SamGovClient:
                 or not isinstance(total, int) or isinstance(total, bool) or total < 0):
             raise SamGovError("SAM.gov search response is missing valid records or totalRecords.", "invalid_response")
         normalized = [self._normalize(r) for r in rows]
-        more = offset + len(rows) < total
+        # The API's offset is a page index (records offset * limit onward), not a record offset.
+        more = offset * page_size + len(rows) < total
         return self._scrub({"source": API_URL, "retrieved_at": datetime.now(timezone.utc).isoformat(),
                            "posted_from": start.isoformat(), "posted_to": end.isoformat(),
                            "total_records": total, "offset": offset, "page_size": page_size,
-                           "next_offset": offset + len(rows) if more and rows else None,
+                           "next_offset": offset + 1 if more and rows else None,
                            "complete": not more and offset == 0, "opportunities": normalized, "note": SCOPE_NOTE,
                            "paging_warning": "API returned an empty page before totalRecords was reached." if more and not rows else None})
 
@@ -166,7 +188,8 @@ class SamGovClient:
                 "attachment_links": row.get("resourceLinks") or []}
 
     def search_space(self, *, terms=None, posted_from=None, posted_to=None, active_only=True,
-                     naics_code=None, procurement_type=None, page_size=25, offset=0, max_results=50):
+                     naics_code=None, procurement_type=None, state=None, page_size=25, offset=0,
+                     max_results=50):
         terms = list(SPACE_TERMS) if terms is None else terms
         if (not isinstance(terms, list) or not 1 <= len(terms) <= 12
                 or any(not isinstance(t, str) or not t.strip() or len(t) > 100 for t in terms)):
@@ -181,7 +204,7 @@ class SamGovClient:
             try:
                 page = self.search(title=term, posted_from=posted_from, posted_to=posted_to,
                                    naics_code=naics_code, procurement_type=procurement_type,
-                                   page_size=page_size, offset=offset)
+                                   state=state, page_size=page_size, offset=offset)
             except SamGovError as error:
                 if error.code in {"invalid_input", "missing_api_key", "authentication"}:
                     raise
@@ -212,7 +235,7 @@ class SamGovClient:
                            "opportunities": rows[:max_results],
                            "unique_matches_in_fetched_pages": len(rows), "results_omitted": max(0, len(rows)-max_results),
                            "complete": not errors and len(queries) == len(terms) and len(rows) <= max_results and all(q["complete"] for q in queries),
-                           "note": SCOPE_NOTE + " One API page per term; use each query's next_offset with search_opportunities to continue. Completeness applies only to these title queries."})
+                           "note": SCOPE_NOTE + " One API page per term; continue a term with search_opportunities and that query's next_offset (a page index). Completeness applies only to these title queries."})
 
     def get_opportunity(self, notice_id, *, posted_from=None, posted_to=None, include_description=True):
         start, end = self._window(posted_from, posted_to, default_days=365)
@@ -235,11 +258,32 @@ class SamGovClient:
                 html = payload.get("description")
                 if not isinstance(html, str):
                     raise SamGovError("SAM.gov description response did not contain description text.", "invalid_response")
-                parser = PlainText()
-                parser.feed(html)
-                text = "".join(parser.parts).strip()
+                text = _plain_text(html)
                 out["description_text"] = text[:30000]
                 out["description_truncated"] = len(text) > 30000
             except SamGovError as error:
                 out["description_error"] = error.as_dict()
         return self._scrub(out)
+
+    def get_notice_description(self, notice_id, *, offset=0, max_chars=16000):
+        _check_notice_id(notice_id)
+        if not isinstance(offset, int) or isinstance(offset, bool) or offset < 0:
+            raise SamGovError("offset must be a nonnegative integer.")
+        if not isinstance(max_chars, int) or isinstance(max_chars, bool) or not 1 <= max_chars <= 50000:
+            raise SamGovError("max_chars must be an integer from 1 to 50000.")
+        try:
+            payload = self._request(DESCRIPTION_URL, {"noticeid": notice_id})
+        except SamGovError as error:
+            if error.code != "no_data":
+                raise
+            payload = {}
+        html = payload.get("description")
+        if html is not None and not isinstance(html, str):
+            raise SamGovError("SAM.gov description response did not contain description text.", "invalid_response")
+        text = _plain_text(html) if html else ""
+        end = offset + max_chars
+        return self._scrub({"source": DESCRIPTION_URL, "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                           "notice_id": notice_id, "url": f"https://sam.gov/opp/{notice_id}/view",
+                           "description_available": bool(text), "description_chars": len(text),
+                           "offset": offset, "description_text": text[offset:end] if text else None,
+                           "next_offset": end if end < len(text) else None})

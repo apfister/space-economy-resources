@@ -19,7 +19,7 @@ async def main():
             async with ClientSession(read, write) as session:
                 init = await session.initialize()
                 listing = await session.list_tools()
-                assert len(listing.tools) == 8
+                assert len(listing.tools) == 9
                 status = await session.call_tool('samgov_status', {})
                 assert status.structuredContent['api_key_configured'] is False
                 failure = await session.call_tool('search_space_opportunities', {'terms':['satellite']})

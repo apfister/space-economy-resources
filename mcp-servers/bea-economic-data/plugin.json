@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bea-economic-data",
+  "version": "0.1.0",
+  "description": "Read U.S. Bureau of Economic Analysis data (GDP, income, industry and regional accounts) through the public BEA API. Needs a free BEA_API_KEY.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/bea-economic-data",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["bea", "gdp", "economic-data", "regional-accounts", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BEA Economic Data",
+        "shortDescription": "Look up BEA datasets and economic tables",
+        "longDescription": "Read-only access to the U.S. Bureau of Economic Analysis API. List and search BEA datasets, then retrieve national, industry and regional tables such as GDP and personal income. Requires uv, Python 3.11+, internet access and a free BEA API key in BEA_API_KEY. This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA.",
+        "developerName": "apfister",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "List the BEA datasets and say which one has GDP by state",
+          "Get annual real GDP growth for the last five years from NIPA table T10101",
+          "Compare per capita personal income in Colorado, Florida and Texas"
+        ]
+      }
+    }
+  }
+}

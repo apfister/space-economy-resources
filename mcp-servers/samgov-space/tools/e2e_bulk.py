@@ -68,8 +68,9 @@ async def _scenario(params):
             r = Run(session)
             tools = {t.name: t for t in (await session.list_tools()).tools}
             bulk_tools = {"bulk_dataset_info", "search_bulk_notices", "summarize_bulk_notices", "get_bulk_notice"}
-            r.check("all 8 tools are discoverable", set(tools) == bulk_tools | {
-                "samgov_status", "search_space_opportunities", "search_opportunities", "get_opportunity"}, sorted(tools))
+            r.check("all 9 tools are discoverable", set(tools) == bulk_tools | {
+                "samgov_status", "search_space_opportunities", "search_opportunities", "get_opportunity",
+                "get_notice_description"}, sorted(tools))
             r.check("every tool is read-only", all(t.annotations.readOnlyHint for t in tools.values()))
 
             status = await r.call("samgov_status")

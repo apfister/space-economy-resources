@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "usaspending",
+  "version": "0.1.0",
+  "description": "Search federal prime awards and reported subawards on USAspending.gov. No API key.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/usaspending",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["usaspending", "federal-awards", "contracts", "subawards", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "USAspending Awards",
+        "shortDescription": "Search federal prime awards and their subawards",
+        "longDescription": "Read-only access to the public USAspending.gov API. Search prime contracts, IDVs, grants, loans and other awards by keyword, agency, recipient, award number and date; open one award; and list the subawards its prime recipient reported. Every result links to its public award page. Requires uv, Python 3.11+ and internet access; no API key.",
+        "developerName": "apfister",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Find the largest satellite contracts awarded in the past year",
+          "Show NASA's top awards to a specific recipient",
+          "List the reported subawards for a prime award"
+        ]
+      }
+    }
+  }
+}

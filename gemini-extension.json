@@ -1,7 +1,7 @@
 {
   "name": "space-economy",
-  "version": "0.1.0",
-  "description": "Space-economy research kit: space-related SAM.gov contract notices, U.S. spaceport locations, a space-economy NAICS code reference and a skill that ties them together.",
+  "version": "0.2.0",
+  "description": "Space-economy research kit: space-related SAM.gov contract notices, USAspending federal awards, BEA economic data, SEC EDGAR filings, U.S. spaceport locations, a space-economy NAICS code reference and a skill that ties them together.",
   "mcpServers": {
     "samgov-space": {
       "command": "uv",
@@ -14,6 +14,18 @@
     "naics-code-reference": {
       "command": "uv",
       "args": ["run", "--directory", "${extensionPath}${/}mcp-servers${/}naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+    },
+    "usaspending": {
+      "command": "uv",
+      "args": ["run", "--directory", "${extensionPath}${/}mcp-servers${/}usaspending", "--frozen", "--no-dev", "usaspending-mcp"]
+    },
+    "bea-economic-data": {
+      "command": "uv",
+      "args": ["run", "--directory", "${extensionPath}${/}mcp-servers${/}bea-economic-data", "--frozen", "--no-dev", "bea-economic-data-mcp"]
+    },
+    "sec-edgar": {
+      "command": "npx",
+      "args": ["--yes", "--ignore-scripts", "us-gov-open-data-mcp@2026.10.8", "--modules", "sec"]
     }
   },
   "settings": [
@@ -22,6 +34,18 @@
       "description": "Optional. Only the live SAM.gov tools need it; the bundled-extract tools work without it. Leave blank to skip.",
       "envVar": "SAM_API_KEY",
       "sensitive": true
+    },
+    {
+      "name": "BEA API key",
+      "description": "Needed only by the BEA tools; register free at https://apps.bea.gov/api/signup/. Leave blank to skip.",
+      "envVar": "BEA_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "SEC contact email",
+      "description": "Your email, sent with SEC EDGAR requests because SEC asks automated tools to identify themselves. Without it SEC may block requests. Leave blank to skip.",
+      "envVar": "SEC_CONTACT_EMAIL",
+      "sensitive": false
     }
   ]
 }

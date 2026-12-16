@@ -1,5 +1,6 @@
 # Codex: append to ~/.codex/config.toml (or a project .codex/config.toml).
-# env_vars passes SAM_API_KEY from the environment Codex was started in; it is only needed by samgov-space.
+# env_vars passes variables from the environment Codex was started in: SAM_API_KEY to samgov-space,
+# BEA_API_KEY to bea-economic-data, and SEC_CONTACT_EMAIL (plus npm's cache settings) to sec-edgar.
 # Codex waits 10 s for a server to start by default; the first start of a server can take longer.
 
 [mcp_servers.samgov-space]
@@ -21,12 +22,38 @@ args = ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-ser
 startup_timeout_sec = 120
 tool_timeout_sec = 120
 
+[mcp_servers.usaspending]
+command = "uv"
+args = ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/usaspending", "--frozen", "--no-dev", "usaspending-mcp"]
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+
+[mcp_servers.bea-economic-data]
+command = "uv"
+args = ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/bea-economic-data", "--frozen", "--no-dev", "bea-economic-data-mcp"]
+env_vars = ["BEA_API_KEY"]
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+
+[mcp_servers.sec-edgar]
+command = "npx"
+args = ["--yes", "--ignore-scripts", "us-gov-open-data-mcp@2026.10.8", "--modules", "sec"]
+env_vars = ["SEC_CONTACT_EMAIL", "NPM_CONFIG_CACHE", "XDG_CACHE_HOME"]
+startup_timeout_sec = 180
+tool_timeout_sec = 120
+
 # If you also installed the space-economy plugin, turn off its copies of these servers so only the
-# entries above run (Codex does not pass SAM_API_KEY to plugin servers):
+# entries above run (Codex does not pass your environment, such as API keys, to plugin servers):
 #
 # [plugins."space-economy@space-economy-resources".mcp_servers.samgov-space]
 # enabled = false
 # [plugins."space-economy@space-economy-resources".mcp_servers.spaceports]
 # enabled = false
 # [plugins."space-economy@space-economy-resources".mcp_servers.naics-code-reference]
+# enabled = false
+# [plugins."space-economy@space-economy-resources".mcp_servers.usaspending]
+# enabled = false
+# [plugins."space-economy@space-economy-resources".mcp_servers.bea-economic-data]
+# enabled = false
+# [plugins."space-economy@space-economy-resources".mcp_servers.sec-edgar]
 # enabled = false

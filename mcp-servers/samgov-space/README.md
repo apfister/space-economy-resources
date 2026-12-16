@@ -25,8 +25,9 @@ To add it to an AI tool, see the [repository README](../../README.md). This fold
 | --- | --- |
 | `samgov_status` | Checks whether a key is configured and whether the bulk data is available; no network request and no key disclosure. |
 | `search_space_opportunities` | Searches several space-related title terms, merges notice IDs, labels matched terms, and reports paging and partial failures. |
-| `search_opportunities` | Searches one page with a title, NAICS code, notice type, and posting window. |
+| `search_opportunities` | Searches one page with a title, solicitation number, NAICS code, notice type, place-of-performance state, and posting window. |
 | `get_opportunity` | Gets notice metadata and optional description text, with SAM.gov links, source deadlines, contacts, and attachment links. |
+| `get_notice_description` | Reads a notice description as plain text in pages of up to 50,000 characters, without a date window. |
 
 Example prompts once connected:
 
@@ -59,7 +60,7 @@ uv run --frozen python tools/smoke_test.py
 uv run --frozen python tools/e2e_bulk.py
 ```
 
-The smoke test launches the real stdio server, initializes MCP, lists the eight tools, calls status, verifies a safe missing-key error and runs one bulk search. The end-to-end check launches the server with the command in this folder's `mcp.json`, checks every count against `source_manifest.json` and the CSVs, and writes `summary.json`, `checks.json` and `transcript.json` to `artifacts/e2e-bulk/<UTC timestamp>/` (or `--out DIR`). Both remove the key from the server's environment and make no SAM.gov requests.
+The smoke test launches the real stdio server, initializes MCP, lists the nine tools, calls status, verifies a safe missing-key error and runs one bulk search. The end-to-end check launches the server with the command in this folder's `mcp.json`, checks every count against `source_manifest.json` and the CSVs, and writes `summary.json`, `checks.json` and `transcript.json` to `artifacts/e2e-bulk/<UTC timestamp>/` (or `--out DIR`). Both remove the key from the server's environment and make no SAM.gov requests.
 
 ## Bulk data
 
@@ -76,7 +77,7 @@ What the data is and is not:
 
 Obtain a personal public API key from SAM.gov Account Details; see the [official API guide](https://open.gsa.gov/api/get-opportunities-public-api/). API requests count against your account quota.
 
-The server reads `SAM_API_KEY` from its environment. How the key reaches the server depends on the AI tool; see [SAM.gov API key](../../README.md#samgov-api-key) in the repository README. For a temporary macOS/zsh session, prompt without echoing the key or putting it in shell history:
+The server reads `SAM_API_KEY` from its environment. How the key reaches the server depends on the AI tool; see [API keys](../../README.md#api-keys) in the repository README. For a temporary macOS/zsh session, prompt without echoing the key or putting it in shell history:
 
 ```zsh
 read -s 'SAM_API_KEY?SAM.gov API key: '
@@ -100,10 +101,10 @@ This check retrieves real public notice metadata and may return no data. A confi
 - Default discovery uses eight terms, so it can consume eight requests. Supply fewer terms when testing. There are at most twelve terms, one page per term, and 100 records per page. The default returned-result cap is 50; the maximum is 200.
 - Queries default to the last 30 days; detail lookup defaults to the last 365 days. Inputs use `YYYY-MM-DD`. The client sends the API's required date format and enforces a maximum 365-day window. Older notices need their original posting window.
 - The result includes per-term totals, offsets, errors, unattempted terms, and omitted-result counts. `complete` applies only to the specified title queries and window, not the entire space market. Empty pages before the source total is reached are flagged. Results are ranked by number of matching terms, then posting date; they are not guaranteed to be the newest notices across unfetched pages.
-- Continue a term using `search_opportunities(title=term, offset=next_offset, ...)` with the same window and filters. The common batch offset advances every term; prefer the per-term paging information.
+- Continue a term using `search_opportunities(title=term, offset=next_offset, ...)` with the same window, filters and `page_size`. **The API's `offset` is a page index**: offset 1 returns records `page_size + 1` through `2 × page_size`. Pass `next_offset` unchanged. The common batch offset advances every term; prefer the per-term paging information.
 - `active_only` filters fetched records with source `active=Yes`. **Active does not mean the response deadline is open.** Notice types can include awards, special notices, and sources sought. Use procurement type `o` for solicitations, `k` for combined notices, or `r` for sources sought. Deadlines are returned unchanged, including source timezone information when present.
 - No automatic retries, submissions, registrations, or attachment downloads. Rate limiting stops the current batch; other recoverable failures remain visible as partial results. HTTP 404 is reported as `no_data`, rather than silently treated as an empty successful search.
-- Description retrieval accepts only approved `https://api.sam.gov` notice-description paths for the requested notice, does not follow redirects, strips HTML/script/style content, and caps returned text at 30,000 characters. Notice text is untrusted source data.
+- Description retrieval accepts only approved `https://api.sam.gov` notice-description paths for the requested notice, does not follow redirects, and strips HTML/script/style content. `get_opportunity` caps returned text at 30,000 characters; `get_notice_description` pages through the full text with `offset` and `next_offset` (character positions). Notice text is untrusted source data.
 - The API requires a key in the query string. The server suppresses HTTP request URL logging and scrubs keys from returned data and errors. Do not enable transport debug tracing in a key-bearing session.
 
 Sources: [GSA Opportunities API](https://open.gsa.gov/api/get-opportunities-public-api/) and the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk/tree/v1.x).

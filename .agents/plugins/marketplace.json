@@ -51,6 +51,42 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "usaspending",
+      "source": {
+        "source": "local",
+        "path": "./mcp-servers/usaspending"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "bea-economic-data",
+      "source": {
+        "source": "local",
+        "path": "./mcp-servers/bea-economic-data"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "sec-edgar",
+      "source": {
+        "source": "local",
+        "path": "./mcp-servers/sec-edgar"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }
