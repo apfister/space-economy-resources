@@ -1,0 +1,26 @@
+[project]
+name = "samgov-space-mcp"
+version = "0.2.0"
+description = "Read-only MCP server for space-related SAM.gov contract notices: a verified two-year bulk extract plus the live Opportunities API"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.26,<2", "httpx>=0.28,<0.29"]
+
+[project.scripts]
+samgov-space-mcp = "samgov_space.server:main"
+samgov-space-mcp-http = "samgov_space.server:main_http"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+samgov_space = ["data/space-contracts-two-years/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

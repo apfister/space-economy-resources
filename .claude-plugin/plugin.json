@@ -1,0 +1,26 @@
+{
+  "name": "space-economy",
+  "version": "0.1.0",
+  "description": "Space-economy research kit: MCP servers for space-related SAM.gov contract notices, U.S. spaceport locations and a space-economy NAICS code reference, plus a skill that ties them together.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["space-economy", "sam.gov", "spaceports", "naics", "mcp", "skills"],
+  "mcpServers": {
+    "samgov-space": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}/mcp-servers/samgov-space", "--frozen", "--no-dev", "samgov-space-mcp"]
+    },
+    "spaceports": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}/mcp-servers/spaceports", "--frozen", "--no-dev", "spaceports-mcp"]
+    },
+    "naics-code-reference": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}/mcp-servers/naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+    }
+  }
+}

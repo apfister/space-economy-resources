@@ -1,0 +1,18 @@
+{
+  "name": "samgov-space",
+  "version": "0.2.0",
+  "description": "Search space-related SAM.gov contract notices: a bundled two-year extract that needs no key, plus the live SAM.gov API when SAM_API_KEY is set.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/samgov-space",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["sam.gov", "space", "satellites", "procurement", "mcp"],
+  "mcpServers": {
+    "samgov-space": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "--frozen", "--no-dev", "samgov-space-mcp"]
+    }
+  }
+}

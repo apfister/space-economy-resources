@@ -1,0 +1,32 @@
+# Codex: append to ~/.codex/config.toml (or a project .codex/config.toml).
+# env_vars passes SAM_API_KEY from the environment Codex was started in; it is only needed by samgov-space.
+# Codex waits 10 s for a server to start by default; the first start of a server can take longer.
+
+[mcp_servers.samgov-space]
+command = "uv"
+args = ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/samgov-space", "--frozen", "--no-dev", "samgov-space-mcp"]
+env_vars = ["SAM_API_KEY"]
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+
+[mcp_servers.spaceports]
+command = "uv"
+args = ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/spaceports", "--frozen", "--no-dev", "spaceports-mcp"]
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+
+[mcp_servers.naics-code-reference]
+command = "uv"
+args = ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+
+# If you also installed the space-economy plugin, turn off its copies of these servers so only the
+# entries above run (Codex does not pass SAM_API_KEY to plugin servers):
+#
+# [plugins."space-economy@space-economy-resources".mcp_servers.samgov-space]
+# enabled = false
+# [plugins."space-economy@space-economy-resources".mcp_servers.spaceports]
+# enabled = false
+# [plugins."space-economy@space-economy-resources".mcp_servers.naics-code-reference]
+# enabled = false

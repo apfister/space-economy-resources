@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "samgov-space",
+  "version": "0.2.0",
+  "description": "Search space-related SAM.gov contract notices: a bundled two-year extract that needs no key, plus the live SAM.gov API when SAM_API_KEY is set.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/samgov-space",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["sam.gov", "space", "satellites", "procurement", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SAM.gov Space",
+        "shortDescription": "Discover space-related federal contract notices",
+        "longDescription": "Read-only search of space-related SAM.gov contract notices. A bundled extract of notices posted 2024-10-28 through 2026-10-27 needs no key or network. With SAM_API_KEY set, live tools search newer notices. Requires uv and Python 3.11+.",
+        "developerName": "apfister",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Summarize space-related award notices by agency",
+          "Find open SAM.gov notices about satellite ground stations",
+          "Show bulk notices for NAICS 336414"
+        ]
+      }
+    }
+  }
+}

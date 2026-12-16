@@ -1,0 +1,27 @@
+{
+  "name": "space-economy",
+  "version": "0.1.0",
+  "description": "Space-economy research kit: space-related SAM.gov contract notices, U.S. spaceport locations, a space-economy NAICS code reference and a skill that ties them together.",
+  "mcpServers": {
+    "samgov-space": {
+      "command": "uv",
+      "args": ["run", "--directory", "${extensionPath}${/}mcp-servers${/}samgov-space", "--frozen", "--no-dev", "samgov-space-mcp"]
+    },
+    "spaceports": {
+      "command": "uv",
+      "args": ["run", "--directory", "${extensionPath}${/}mcp-servers${/}spaceports", "--frozen", "--no-dev", "spaceports-mcp"]
+    },
+    "naics-code-reference": {
+      "command": "uv",
+      "args": ["run", "--directory", "${extensionPath}${/}mcp-servers${/}naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+    }
+  },
+  "settings": [
+    {
+      "name": "SAM.gov API key",
+      "description": "Optional. Only the live SAM.gov tools need it; the bundled-extract tools work without it. Leave blank to skip.",
+      "envVar": "SAM_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Test output from the per-server checks
+artifacts/
+
+# Local secrets and OS files
+.env
+.env.*
+.DS_Store

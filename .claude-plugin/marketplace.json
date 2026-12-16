@@ -1,0 +1,44 @@
+{
+  "name": "space-economy-resources",
+  "owner": {
+    "name": "apfister"
+  },
+  "metadata": {
+    "description": "Reusable MCP servers and a skill for space-economy research.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "space-economy",
+      "source": "./",
+      "description": "All three MCP servers plus the space-economy skill.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["space-economy", "sam.gov", "spaceports", "naics"]
+    },
+    {
+      "name": "samgov-space",
+      "source": "./mcp-servers/samgov-space",
+      "description": "Space-related SAM.gov contract notices: a bundled two-year extract (no key) plus the live API when SAM_API_KEY is set.",
+      "version": "0.2.0",
+      "category": "research",
+      "keywords": ["sam.gov", "procurement", "space"]
+    },
+    {
+      "name": "spaceports",
+      "source": "./mcp-servers/spaceports",
+      "description": "U.S. spaceport reference locations from the public USDOT BTS layer.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["spaceports", "launch", "geojson"]
+    },
+    {
+      "name": "naics-code-reference",
+      "source": "./mcp-servers/naics-code-reference",
+      "description": "A curated space-economy NAICS code reference with baskets and segments.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["naics", "industry-codes", "space-economy"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "space-economy-resources",
+  "interface": {
+    "displayName": "Space Economy Resources"
+  },
+  "plugins": [
+    {
+      "name": "space-economy",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "samgov-space",
+      "source": {
+        "source": "local",
+        "path": "./mcp-servers/samgov-space"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "spaceports",
+      "source": {
+        "source": "local",
+        "path": "./mcp-servers/spaceports"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "naics-code-reference",
+      "source": {
+        "source": "local",
+        "path": "./mcp-servers/naics-code-reference"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

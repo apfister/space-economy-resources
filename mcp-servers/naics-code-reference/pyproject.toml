@@ -1,0 +1,23 @@
+[project]
+name = "naics-code-reference-mcp"
+version = "0.1.0"
+description = "Read-only MCP lookup of the space-economy NAICS code reference (Combined Sheet)"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.20,<2"]
+
+[project.scripts]
+naics-code-reference-mcp = "naics_code_reference.server:main"
+naics-code-reference-mcp-http = "naics_code_reference.server:main_http"
+
+[dependency-groups]
+dev = ["openpyxl>=3.1"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+naics_code_reference = ["data/*.json"]

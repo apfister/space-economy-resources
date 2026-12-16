@@ -1,0 +1,18 @@
+{
+  "name": "naics-code-reference",
+  "version": "0.1.0",
+  "description": "Look up a curated space-economy NAICS code reference: codes, baskets, segments and notes. Offline; no API key.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/naics-code-reference",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["naics", "industry-codes", "space-economy", "mcp"],
+  "mcpServers": {
+    "naics-code-reference": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+    }
+  }
+}

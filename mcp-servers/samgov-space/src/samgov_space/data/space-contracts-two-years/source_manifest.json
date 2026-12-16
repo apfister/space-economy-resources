@@ -1,0 +1,162 @@
+{
+  "retrieved_at": "2026-10-28T15:10:23.823794+00:00",
+  "posted_from": "2024-10-28",
+  "posted_to": "2026-10-28",
+  "date_basis": "SAM.gov PostedDate, inclusive; not award date or action date",
+  "sources": [
+    {
+      "file": "FY2025.csv",
+      "url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Contract%20Opportunities/Archived%20Data/FY2025_archived_opportunities.csv?privacy=Public",
+      "bytes": 1163975023,
+      "rows_scanned": 400859,
+      "rows_in_window": 378734,
+      "matched_rows_before_dedup": 4536,
+      "missing_notice_ids": 0,
+      "malformed_dates": 0,
+      "malformed_rows": 0,
+      "replacement_character_rows": 0,
+      "sha256": "612831116d5807e9a880707bb609be72927f79546ad71f50cc135cf89e7b9dac"
+    },
+    {
+      "file": "FY2026.csv",
+      "url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Contract%20Opportunities/Archived%20Data/FY2026_archived_opportunities.csv?privacy=Public",
+      "bytes": 1035182012,
+      "rows_scanned": 366156,
+      "rows_in_window": 366156,
+      "matched_rows_before_dedup": 4284,
+      "missing_notice_ids": 0,
+      "malformed_dates": 0,
+      "malformed_rows": 0,
+      "replacement_character_rows": 0,
+      "sha256": "200431a37b50e9b240b0063564f248a30333696fd7a13b5d58becb42bffe0bc2"
+    },
+    {
+      "file": "FY2027.csv",
+      "url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Contract%20Opportunities/Archived%20Data/FY2027_archived_opportunities.csv?privacy=Public",
+      "bytes": 4518793,
+      "rows_scanned": 3082,
+      "rows_in_window": 3082,
+      "matched_rows_before_dedup": 46,
+      "missing_notice_ids": 0,
+      "malformed_dates": 0,
+      "malformed_rows": 0,
+      "replacement_character_rows": 0,
+      "sha256": "ea1d2c726566fc9546e80f0ce559f77b104809ad5c86e2095b9935bc03648ea0"
+    },
+    {
+      "file": "active.csv",
+      "url": "https://sam.gov/api/prod/fileextractservices/v1/api/download/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv?privacy=Public",
+      "bytes": 217488957,
+      "rows_scanned": 72060,
+      "rows_in_window": 59084,
+      "matched_rows_before_dedup": 863,
+      "missing_notice_ids": 0,
+      "malformed_dates": 0,
+      "malformed_rows": 0,
+      "replacement_character_rows": 0,
+      "sha256": "1abb593550fc4db548d2936bef4af081a392f0047440977bb868189334a9e452"
+    }
+  ],
+  "keyword_patterns": {
+    "satellite": "\\bsatellites?\\b",
+    "spacecraft": "\\bspacecraft\\b",
+    "satcom": "\\bsatcom\\b",
+    "cubesat": "\\b(?:cube|nano|micro)sats?\\b",
+    "spaceflight": "\\bspace\\s*flight\\b",
+    "spaceborne": "\\bspaceborne\\b",
+    "space_based": "\\bspace[ -]based\\b",
+    "cislunar": "\\bcis[ -]?lunar\\b",
+    "microgravity": "\\bmicrogravity\\b",
+    "astronaut": "\\bastronauts?\\b",
+    "space_telescope": "\\bspace telescope\\b",
+    "launch_vehicle": "\\blaunch vehicles?\\b",
+    "space_launch": "\\bspace launch\\b",
+    "space_awareness": "\\bspace (?:domain|situational) awareness\\b",
+    "orbital": "\\borbital (?:safety|debris|mechanics|dynamics|analysis|launch|transfer|maneuver|operations|trajectory|transport|servic)\\w*",
+    "space_systems": "\\bspace (?:systems|sensors|surveillance|weather|payloads|communications|exploration)\\b",
+    "space_station": "\\b(?:international )?space station\\b",
+    "lunar_exploration": "\\b(?:lunar (?:lander|landing|surface|exploration|rover|mission)|moon landing|mars (?:rover|mission|exploration))\\b"
+  },
+  "source": "Official SAM.gov public bulk CSV extracts",
+  "completeness": "All rows in the listed downloaded files were scanned; classification is keyword-based and not an exhaustive or manually validated inventory of space contracts.",
+  "output_counts": {
+    "space_technology_notices.csv": 4945,
+    "space_award_notices.csv": 156,
+    "space_context_review.csv": 4784,
+    "space_award_notices_awarded_in_window.csv": 153
+  },
+  "technical_match_scopes": {
+    "technical_description": 3650,
+    "technical_title": 1295
+  },
+  "notice_types": {
+    "Special Notice": 1194,
+    "Presolicitation": 458,
+    "Sources Sought": 1325,
+    "Solicitation": 1103,
+    "Combined Synopsis/Solicitation": 602,
+    "Award Notice": 156,
+    "Justification": 107
+  },
+  "monthly_technical_notice_counts": {
+    "2024-10": 30,
+    "2024-11": 180,
+    "2024-12": 153,
+    "2025-01": 164,
+    "2025-02": 201,
+    "2025-03": 243,
+    "2025-04": 257,
+    "2025-05": 233,
+    "2025-06": 195,
+    "2025-07": 252,
+    "2025-08": 227,
+    "2025-09": 248,
+    "2025-10": 80,
+    "2025-11": 87,
+    "2025-12": 151,
+    "2026-01": 181,
+    "2026-02": 174,
+    "2026-03": 215,
+    "2026-04": 229,
+    "2026-05": 215,
+    "2026-06": 252,
+    "2026-07": 304,
+    "2026-08": 258,
+    "2026-09": 255,
+    "2026-10": 161
+  },
+  "earliest_matched_posting": "2024-10-28",
+  "latest_matched_posting": "2026-10-27",
+  "deduplication": "One row per NoticeId among date- and keyword-matching records. Current matching extract rows take precedence, then the later matching fiscal-year archive. All matching source file names are retained.",
+  "text_decoding": "Valid UTF-8 is preserved; undecodable legacy bytes are mapped from Windows-1252 (undefined Windows-1252 values retain their byte code points).",
+  "award_date_subset": "Requires PostedDate and AwardDate both inside the requested two-year window; not a complete registry of contract awards.",
+  "validation": {
+    "scan_rows": 842157,
+    "calendar_months_with_matches": 25,
+    "csv_checks": {
+      "space_technology_notices.csv": {
+        "rows": 4945,
+        "unique_notice_ids": true,
+        "posting_dates_in_window": true
+      },
+      "space_award_notices.csv": {
+        "rows": 156,
+        "unique_notice_ids": true,
+        "posting_dates_in_window": true
+      },
+      "space_context_review.csv": {
+        "rows": 4784,
+        "unique_notice_ids": true,
+        "posting_dates_in_window": true
+      },
+      "space_award_notices_awarded_in_window.csv": {
+        "rows": 153,
+        "unique_notice_ids": true,
+        "posting_dates_in_window": true
+      }
+    },
+    "malformed_rows": 0,
+    "introduced_replacement_character_rows": 0,
+    "filter_tests_passed": 5
+  }
+}

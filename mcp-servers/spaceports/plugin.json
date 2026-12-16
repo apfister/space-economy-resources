@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "spaceports",
+  "version": "0.1.0",
+  "description": "Search and map U.S. spaceport reference locations from the public USDOT BTS layer. No API key.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/spaceports",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["spaceports", "launch", "geojson", "bts", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "US Spaceports",
+        "shortDescription": "Search U.S. spaceport locations and export map data",
+        "longDescription": "Read-only access to the public USDOT BTS spaceport reference layer. Search by state, name, launch type and source license category; get site details, find nearby sites and return GeoJSON. Results include source dates and coverage limits. Requires uv, Python 3.11+ and internet access; no API key.",
+        "developerName": "apfister",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "List spaceports in Texas",
+          "Find spaceports within 300 km of Huntsville, Alabama",
+          "Return GeoJSON for vertical launch sites in Florida"
+        ]
+      }
+    }
+  }
+}

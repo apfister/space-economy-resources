@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "naics-code-reference",
+  "version": "0.1.0",
+  "description": "Look up a curated space-economy NAICS code reference: codes, baskets, segments and notes. Offline; no API key.",
+  "author": {
+    "name": "apfister",
+    "url": "https://github.com/apfister"
+  },
+  "homepage": "https://github.com/apfister/space-economy-resources/tree/main/mcp-servers/naics-code-reference",
+  "repository": "https://github.com/apfister/space-economy-resources",
+  "keywords": ["naics", "industry-codes", "space-economy", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Space NAICS Codes",
+        "shortDescription": "Look up space-economy NAICS codes and baskets",
+        "longDescription": "Read-only lookup of a bundled, curated list of NAICS codes relevant to the space economy, grouped into baskets and segments. Some 8-digit codes are working extensions, not official NAICS. Works offline. Requires uv and Python 3.11+.",
+        "developerName": "apfister",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Which NAICS codes cover satellite manufacturing?",
+          "Summarize the NAICS baskets in this reference",
+          "Look up NAICS 336414"
+        ]
+      }
+    }
+  }
+}

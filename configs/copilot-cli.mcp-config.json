@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "samgov-space": {
+      "type": "local",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/samgov-space", "--frozen", "--no-dev", "samgov-space-mcp"],
+      "env": {
+        "SAM_API_KEY": "${SAM_API_KEY}"
+      },
+      "tools": ["*"]
+    },
+    "spaceports": {
+      "type": "local",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/spaceports", "--frozen", "--no-dev", "spaceports-mcp"],
+      "tools": ["*"]
+    },
+    "naics-code-reference": {
+      "type": "local",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"],
+      "tools": ["*"]
+    }
+  }
+}

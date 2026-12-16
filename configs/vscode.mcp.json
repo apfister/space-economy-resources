@@ -1,0 +1,30 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "sam-api-key",
+      "password": true,
+      "description": "SAM.gov API key for the live search tools (optional; leave blank to use only the bundled extract)"
+    }
+  ],
+  "servers": {
+    "samgov-space": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/samgov-space", "--frozen", "--no-dev", "samgov-space-mcp"],
+      "env": {
+        "SAM_API_KEY": "${input:sam-api-key}"
+      }
+    },
+    "spaceports": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/spaceports", "--frozen", "--no-dev", "spaceports-mcp"]
+    },
+    "naics-code-reference": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "/ABSOLUTE/PATH/TO/space-economy-resources/mcp-servers/naics-code-reference", "--frozen", "--no-dev", "naics-code-reference-mcp"]
+    }
+  }
+}
